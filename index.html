@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dama Indica — boas escolhas merecem ser compartilhadas</title>
+<meta name="description" content="Dama Indica: curadoria e automação de ofertas. Encontra promoções, organiza por nichos e compartilha nos seus canais com links de afiliado." />
+<style>
+  :root {
+    --fundo: #fff8fa;
+    --superficie: #ffffff;
+    --rebaixo: #f9edf2;
+    --tinta: #38202b;
+    --tinta-2: #6b4f5d;
+    --tinta-3: #8f7b85;
+    --fogo: #a90040;
+    --fogo-2: #d1004c;
+    --fogo-forte: #76002d;
+    --fogo-suave: #fff0f5;
+    --linha: rgba(56, 32, 43, 0.10);
+    --ok: #15803d;
+    --ok-suave: #dcfce7;
+    --radius: 18px;
+    --sombra: 0 20px 50px -24px rgba(118, 0, 45, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 248, 250, 0.86);
+    border-bottom: 1px solid var(--linha);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .marca img { height: 46px; width: auto; display: block; }
+  .marca strong { font-size: 17px; letter-spacing: -0.02em; }
+  .marca span { display: block; font-size: 11px; color: var(--tinta-3); font-weight: 500; letter-spacing: 0.01em; }
+  nav a.links { text-decoration: none; color: var(--tinta-2); font-size: 14px; font-weight: 600; margin-left: 18px; }
+  nav a.links:hover { color: var(--fogo); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 14px;
+    text-decoration: none; border: 1px solid transparent; transition: 0.15s ease;
+  }
+  .btn-primario { background: var(--fogo); color: #fff; box-shadow: 0 10px 24px -12px rgba(169, 0, 64, 0.8); }
+  .btn-primario:hover { background: var(--fogo-forte); transform: translateY(-1px); }
+  .btn-claro { background: #fff; color: var(--fogo-forte); border-color: var(--linha); }
+  .btn-claro:hover { border-color: var(--fogo); color: var(--fogo); }
+
+  .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fogo); background: var(--fogo-suave); border: 1px solid rgba(169, 0, 64, 0.14);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; margin: 18px 0 16px; }
+  h1 em { color: var(--fogo); font-style: normal; }
+  .hero p { font-size: 17px; color: var(--tinta-2); max-width: 520px; margin: 0 0 26px; }
+  .hero .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+  .lojas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--tinta-3); font-size: 12px; font-weight: 600; }
+  .lojas span { background: #fff; border: 1px solid var(--linha); padding: 6px 11px; border-radius: 999px; }
+
+  .mock {
+    background: linear-gradient(150deg, #fff, #fff2f7 55%, #ffe4ee);
+    border: 1px solid var(--linha); border-radius: 26px; padding: 20px;
+    box-shadow: var(--sombra);
+    transform: rotate(-1.2deg);
+  }
+  .mock-janela { background: #fff; border-radius: 18px; border: 1px solid var(--linha); overflow: hidden; }
+  .mock-topo { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--rebaixo); border-bottom: 1px solid var(--linha); }
+  .bolinha { width: 9px; height: 9px; border-radius: 50%; background: #e6cfd8; }
+  .mock-topo b { margin-left: 6px; font-size: 12px; color: var(--tinta-2); }
+  .mock-corpo { padding: 16px; }
+  .mock-titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .mock-titulo strong { font-size: 14px; }
+  .selo { font-size: 10px; font-weight: 800; background: var(--ok-suave); color: var(--ok); padding: 4px 9px; border-radius: 999px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--linha); color: var(--tinta-2); background: #fff; }
+  .chip.on { background: var(--fogo); border-color: var(--fogo); color: #fff; }
+  .oferta { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--linha); border-radius: 14px; margin-bottom: 9px; background: #fff; }
+  .oferta:last-child { margin-bottom: 0; }
+  .thumb { width: 58px; height: 58px; flex: none; border-radius: 11px; background: linear-gradient(135deg, #ffe4ee, #ffd0e2); display: grid; place-items: center; font-size: 24px; }
+  .oferta-info { min-width: 0; flex: 1; }
+  .oferta-info b { display: block; font-size: 12px; line-height: 1.3; margin-bottom: 4px; }
+  .preco { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .preco strong { font-size: 14px; color: var(--fogo-forte); }
+  .preco s { font-size: 11px; color: var(--tinta-3); }
+  .desconto { font-size: 10px; font-weight: 800; color: var(--ok); background: var(--ok-suave); padding: 2px 6px; border-radius: 6px; }
+
+  section { padding: 44px 0; }
+  .cabecalho-secao { max-width: 640px; margin-bottom: 26px; }
+  .cabecalho-secao small { color: var(--fogo); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.03em; margin: 8px 0 10px; }
+  .cabecalho-secao p { color: var(--tinta-2); margin: 0; }
+
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card {
+    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--radius);
+    padding: 20px; box-shadow: 0 8px 26px -22px rgba(56, 32, 43, 0.5);
+  }
+  .icone {
+    width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+    background: var(--fogo-suave); font-size: 20px; margin-bottom: 12px;
+  }
+  .card h3 { font-size: 15px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--tinta-2); font-size: 13.5px; }
+
+  .faixa {
+    background: linear-gradient(135deg, #a90040, #76002d);
+    color: #fff; border-radius: 26px; padding: 34px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;
+    box-shadow: 0 24px 50px -30px rgba(118, 0, 45, 0.9);
+  }
+  .passo .num {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16); font-weight: 800; font-size: 13px; margin-bottom: 10px;
+  }
+  .passo h3 { margin: 0 0 5px; font-size: 15px; }
+  .passo p { margin: 0; color: rgba(255, 255, 255, 0.82); font-size: 13.5px; }
+
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bloco { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--radius); padding: 24px; }
+  .bloco h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.015em; }
+  .bloco p, .bloco li { color: var(--tinta-2); font-size: 14px; }
+  .bloco ul { margin: 10px 0 0; padding-left: 18px; }
+  .bloco li { margin-bottom: 6px; }
+
+  footer { border-top: 1px solid var(--linha); padding: 30px 0 42px; margin-top: 20px; }
+  .rodape { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; color: var(--tinta-3); font-size: 13px; }
+  .rodape .assinatura { display: flex; align-items: center; gap: 10px; }
+  .rodape img { height: 36px; width: auto; }
+  .rodape b { color: var(--tinta); display: block; font-size: 14px; }
+  .rodape a { color: var(--fogo); font-weight: 600; text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .grade { grid-template-columns: 1fr 1fr; }
+    .faixa { grid-template-columns: 1fr; }
+    .mock { transform: none; }
+    nav a.links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .grade, .dois { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+    .faixa { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="#topo" aria-label="Dama Indica">
+      <img src="logo-dama-indica.png" alt="Logo Dama Indica" />
+      <span><strong>Dama Indica</strong><span>boas escolhas merecem ser compartilhadas</span></span>
+    </a>
+    <div>
+      <a class="links" href="#recursos">Recursos</a>
+      <a class="links" href="#como-funciona">Como funciona</a>
+      <a class="btn btn-primario" href="mailto:suedson.silva@hotmail.com">Falar com a gente</a>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom: 8px;">
+      <div>
+        <span class="kicker">Curadoria e automação de ofertas</span>
+        <h1>Boas escolhas merecem <em>ser compartilhadas.</em></h1>
+        <p>O Dama Indica garimpa promoções de verdade, organiza por nicho e deixa tudo pronto para você compartilhar com a sua audiência — no WhatsApp, no Telegram, na vitrine e nas outras redes.</p>
+        <div class="acoes">
+          <a class="btn btn-primario" href="#recursos">Conheça os recursos</a>
+          <a class="btn btn-claro" href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="lojas">
+          <span>Shopee</span>
+          <span>Mercado Livre</span>
+          <span>AliExpress</span>
+          <span>Amazon</span>
+          <small style="margin-left:4px;">links de afiliado</small>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-janela">
+          <div class="mock-topo">
+            <i class="bolinha"></i><i class="bolinha"></i><i class="bolinha"></i>
+            <b>Dama Indica · Busca Direta</b>
+          </div>
+          <div class="mock-corpo">
+            <div class="mock-titulo">
+              <strong>Busca Shopee · Casa + Beleza</strong>
+              <span class="selo">Ativa</span>
+            </div>
+            <div class="chips">
+              <span class="chip on">Casa</span>
+              <span class="chip on">Beleza</span>
+              <span class="chip">Tech</span>
+              <span class="chip">Moda</span>
+              <span class="chip">+</span>
+            </div>
+            <div class="oferta">
+              <div class="thumb">🏠</div>
+              <div class="oferta-info">
+                <b>Kit Organizador de Cozinha 5 peças</b>
+                <div class="preco"><strong>R$ 39,90</strong><s>R$ 79,90</s><span class="desconto">-50%</span></div>
+              </div>
+            </div>
+            <div class="oferta">
+              <div class="thumb">💄</div>
+              <div class="oferta-info">
+                <b>Paleta de Blush Compacta</b>
+                <div class="preco"><strong>R$ 24,90</strong><s>R$ 41,90</s><span class="desconto">-41%</span></div>
+              </div>
+            </div>
+            <div class="oferta">
+              <div class="thumb">✨</div>
+              <div class="oferta-info">
+                <b>Creme Hidratante Corporal 400ml</b>
+                <div class="preco"><strong>R$ 19,90</strong><s>R$ 34,90</s><span class="desconto">-43%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="recursos">
+    <div class="wrap">
+      <div class="cabecalho-secao">
+        <small>O que o Dama Indica faz</small>
+        <h2>Tudo o que você precisa para indicar boas ofertas, sem garimpar o dia inteiro.</h2>
+        <p>Um só aplicativo para encontrar, selecionar e distribuir promoções com o seu link de afiliado.</p>
+      </div>
+      <div class="grade">
+        <div class="card">
+          <div class="icone">🔎</div>
+          <h3>Busca Direta de promoções</h3>
+          <p>Encontra ofertas na Shopee por palavra-chave ou por categorias oficiais do nicho, com filtros de desconto e preço.</p>
+        </div>
+        <div class="card">
+          <div class="icone">🏷️</div>
+          <h3>Vários nichos numa busca só</h3>
+          <p>Marque Casa, Beleza, Moda, Tech, Fitness e quantos quiser. As ofertas são classificadas e cada grupo recebe o que interessa.</p>
+        </div>
+        <div class="card">
+          <div class="icone">🤖</div>
+          <h3>Envio automático</h3>
+          <p>As ofertas aprovadas seguem sozinhas para WhatsApp, Telegram e vitrine, com texto, foto e arte prontos.</p>
+        </div>
+        <div class="card">
+          <div class="icone">📱</div>
+          <h3>Outras redes de uma vez</h3>
+          <p>Integração com o Buffer para publicar também no Instagram (story) e nos demais canais conectados.</p>
+        </div>
+        <div class="card">
+          <div class="icone">🔗</div>
+          <h3>Seus links de afiliado</h3>
+          <p>Converte os links com a sua tag da Shopee, do Mercado Livre, da AliExpress e da Amazon.</p>
+        </div>
+        <div class="card">
+          <div class="icone">🛡️</div>
+          <h3>Ritmo seguro</h3>
+          <p>Limite diário, intervalo entre envios, janela de horário, deduplicação e revisão por preço — para não parecer spam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="faixa">
+        <div class="passo">
+          <span class="num">1</span>
+          <h3>Encontre</h3>
+          <p>Crie buscas por nicho ou palavras-chave e deixe o app garimpar ofertas com bom desconto.</p>
+        </div>
+        <div class="passo">
+          <span class="num">2</span>
+          <h3>Escolha</h3>
+          <p>Veja preço, desconto, loja e foto. O que fizer sentido vai para a esteira de envio.</p>
+        </div>
+        <div class="passo">
+          <span class="num">3</span>
+          <h3>Compartilhe</h3>
+          <p>O Dama Indica envia nos seus canais com o seu link de afiliado, no seu ritmo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="dois">
+        <div class="bloco">
+          <h3>Para quem é</h3>
+          <p>Criadores de conteúdo, afiliados e administradores de grupos de achadinhos que querem indicar boas compras com consistência, sem passar o dia copiando e colando ofertas.</p>
+          <ul>
+            <li>Grupos e canais de promoções</li>
+            <li>Vitrines e páginas de achadinhos</li>
+            <li>Quem vive de conteúdo de ofertas</li>
+          </ul>
+        </div>
+        <div class="bloco">
+          <h3>Sobre o projeto</h3>
+          <p>O Dama Indica é um aplicativo de curadoria e automação de ofertas, em desenvolvimento contínuo. Roda no computador do próprio usuário, com os dados, contas e tags de afiliado dele.</p>
+          <ul>
+            <li>Busca de promoções multi-plataforma</li>
+            <li>Envio automático com travas inteligentes</li>
+            <li>Identidade visual própria: <strong>boas escolhas merecem ser compartilhadas</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap rodape">
+    <div class="assinatura">
+      <img src="logo-dama-indica.png" alt="" />
+      <div><b>Dama Indica</b>boas escolhas merecem ser compartilhadas</div>
+    </div>
+    <div>Contato: <a href="mailto:suedson.silva@hotmail.com">suedson.silva@hotmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
